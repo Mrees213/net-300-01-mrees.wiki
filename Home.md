@@ -1,43 +1,6 @@
-
----
-
-# **Tech Journal Entry – Lab 2-1 Subnet Design**
-
-## Overview
-
-In this lab, I designed and implemented a subnetted network for a school environment using VLANs, trunking, and inter-VLAN routing in Cisco Packet Tracer. The goal was to separate traffic logically using VLANs while allowing controlled communication between them through a multilayer core switch. Edge switches were configured for access ports, trunk links were established between switches, and routing was enabled on the East Core switch to allow communication across VLANs.
-
----
-
-## Cisco IOS Modes and Navigation
-
-Cisco switches use different configuration modes, each identified by the command prompt:
-
-* `>` indicates **User EXEC mode**
-* `#` indicates **Privileged EXEC mode**
-* `(config)#` indicates **Global Configuration mode**
-* `(config-if)#` indicates **Interface Configuration mode**
-
-### Commands used to move between modes:
-
-```bash
-enable
-conf t
-exit
-```
-
-* `enable` moves the device into privileged EXEC mode.
-* `conf t` (configure terminal) allows global configuration changes.
-* `exit` returns to the previous mode.
-
----
-
-## VLAN Creation and Naming
-
-VLANs were created on edge switches and both core switches to allow VLAN traffic to traverse trunk links.
-
-```bash
-vlan 100
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Got it — below is a <strong>clean, instructor-ready Tech Journal entry</strong> that:</p><ul><li><p>✅ Uses <strong>your exact commands</strong></p></li><li><p>✅ Clearly explains <strong>what each command does</strong></p></li><li><p>✅ Answers <strong>all required questions</strong></p></li><li><p>✅ Is written in a <strong>professional but student-appropriate tone</strong></p></li><li><p>✅ Is <strong>safe to copy-paste and submit</strong></p></li></ul><hr><h1>🧪 Tech Journal Entry</h1><p><strong>Lab 2-1: Subnet Design and VLAN Configuration</strong></p><hr><h2>Overview</h2><p>In this lab, a school network was designed using VLANs, trunking, and inter-VLAN routing in Cisco Packet Tracer. VLANs were created to logically separate different user groups, access ports were configured on edge switches, trunk links were established between switches, and a multilayer switch was configured to perform routing between VLANs. Verification was performed using IOS show commands and ping testing.</p><hr><h2>🔹 Commands Used in This Lab (with Purpose)</h2><h3>VLAN and Trunk Configuration</h3><pre><code class="language-bash">vlan 100
 name FacStaff
 
 vlan 110
@@ -48,164 +11,42 @@ name StuLab1
 
 vlan 140
 name StuLab2
-```
-
-* `vlan` creates a VLAN.
-* `name` assigns a descriptive label for easier identification.
-
----
-
-## Access Port Configuration (Edge Switches)
-
-Ports connected to end devices were configured as access ports and assigned to specific VLANs.
-
-```bash
-interface range fastethernet 0/4-12
+</code></pre><p>These commands create VLANs and assign descriptive names to them.</p><hr><h3>Access Port Configuration</h3><pre><code class="language-bash">interface range fastethernet 0/4-12
 switchport mode access
 switchport access vlan 100
-```
-
-* `interface range` allows configuring multiple ports at once.
-* `switchport mode access` forces ports to carry traffic for a single VLAN.
-* `switchport access vlan 100` assigns those ports to VLAN 100.
-
----
-
-## Trunk Port Configuration
-
-Trunk ports were configured to carry multiple VLANs between switches.
-
-### On Core Switches (3560):
-
-```bash
-interface gig0/1
+</code></pre><p>This assigns ports FastEthernet 0/4 through 0/12 to VLAN 100 (Faculty/Staff) using an interface range.</p><hr><h3>Trunk Port Configuration</h3><pre><code class="language-bash">switchport trunk allowed vlan 100,110,130,140
+switchport mode trunk
+no shutdown
+</code></pre><p>These commands configure a trunk port and specify which VLANs are allowed to traverse the trunk.</p><hr><h3>Core Switch Trunk Encapsulation</h3><pre><code class="language-bash">switchport trunk encapsulation dot1q
+</code></pre><p>This explicitly sets IEEE 802.1Q encapsulation on trunk ports of multilayer switches.</p><hr><h3>Gigabit Trunk Between Core Switches</h3><pre><code class="language-bash">interface gig0/1
 switchport trunk encapsulation dot1q
 switchport mode trunk
 switchport trunk allowed vlan 100,110,130,140
 no shutdown
-```
+</code></pre><p>This configures the GigabitEthernet interface between the East and West core switches as a trunk.</p><hr><h3>Enable Routing on Multilayer Switch</h3><pre><code class="language-bash">ip routing
+</code></pre><p>This enables Layer 3 routing on the multilayer switch, allowing it to route traffic between VLANs.</p><hr><h3>SVI (VLAN Interface) IP Addressing</h3><pre><code class="language-bash">ip address 10.24.200.1 255.255.252.0
+</code></pre><p>This assigns an IP address to a VLAN interface, which acts as the default gateway for that VLAN.</p><hr><h3>Verification Commands</h3><pre><code class="language-bash">show run | include ip routing
+</code></pre><p>Confirms whether IP routing is enabled on the device.</p><hr><h2>🔹 Required Questions — Answered</h2><hr><h3>1️⃣ Commands to Navigate Different Modes on a Cisco Switch/Router</h3><p><strong>And how you know what mode you are in</strong></p>
+Command | Purpose | Prompt Indicator
+-- | -- | --
+enable | Enters privileged EXEC mode | #
+configure terminal (conf t) | Enters global configuration mode | (config)#
+interface <name> | Enters interface configuration mode | (config-if)#
+exit | Moves back one mode | Changes prompt
+end | Returns to privileged EXEC | #
 
-* `switchport trunk encapsulation dot1q` specifies IEEE 802.1Q tagging.
-* `switchport mode trunk` enables trunking.
-* `switchport trunk allowed vlan 100,110,130,140` restricts the trunk to specific VLANs.
-* `no shutdown` enables the interface.
-
-### On Edge Switches (2960):
-
-```bash
+<p>You can identify the current mode by the text in parentheses in the command prompt.</p><hr><h3>2️⃣ Commands to Create VLANs on a Switch</h3><pre><code class="language-bash">vlan &lt;vlan-id&gt;
+name &lt;vlan-name&gt;
+</code></pre><p>Example:</p><pre><code class="language-bash">vlan 100
+name FacStaff
+</code></pre><p>This creates a VLAN and assigns it a descriptive name.</p><hr><h3>3️⃣ Setting Access and Trunk Ports on a Switch</h3><p><strong>Access Port Example:</strong></p><pre><code class="language-bash">switchport mode access
+switchport access vlan 100
+</code></pre><p>This assigns a port to a single VLAN for end devices.</p><p><strong>Trunk Port Example:</strong></p><pre><code class="language-bash">switchport mode trunk
 switchport trunk allowed vlan 100,110,130,140
-```
-
-Edge switches do not require the encapsulation command because they only support 802.1Q.
-
----
-
-## Enabling Inter-VLAN Routing (East Core Only)
-
-The East Core switch was configured as a multilayer switch to route traffic between VLANs.
-
-```bash
-ip routing
-```
-
-This command enables Layer-3 routing on the switch.
-
----
-
-## SVI (VLAN Interface) Configuration
-
-VLAN interfaces were created on the East Core switch to act as default gateways.
-
-```bash
-ip address 10.24.200.1 255.255.252.0
-```
-
-* `ip address` assigns an IP address and subnet mask to a VLAN interface.
-* This IP is used by hosts as their default gateway.
-
----
-
-## Verification and Troubleshooting Commands
-
-The following commands were used to verify configurations and troubleshoot issues:
-
-```bash
-show run | include ip routing
-```
-
-* Confirms whether IP routing is enabled.
-
-```bash
-show interfaces trunk
-```
-
-* Displays trunk ports, allowed VLANs, and trunk status.
-
-```bash
-no shutdown
-```
-
-* Ensures an interface is administratively enabled.
-
----
-
-## Summary
-
-This lab demonstrated the importance of proper VLAN creation, trunk configuration, and inter-VLAN routing. Troubleshooting revealed that VLANs must exist on all switches participating in trunking, even if routing is only performed on one core switch. By verifying trunk status and VLAN presence, full end-to-end connectivity was successfully achieved.
-
----
-
----
-
-# **Command Explanation Section (Answered Directly)**
-
-### `enable`
-
-Moves the device into privileged EXEC mode, allowing access to configuration commands.
-
-### `conf t`
-
-Places the device into global configuration mode.
-
-### `vlan` / `name`
-
-Creates a VLAN and assigns it a descriptive name.
-
-### `interface range fastethernet 0/4-12`
-
-Allows multiple interfaces to be configured at the same time.
-
-### `switchport trunk encapsulation dot1q`
-
-Specifies the trunk encapsulation method (required on multilayer switches).
-
-### `switchport mode trunk`
-
-Configures an interface to operate as a trunk.
-
-### `switchport trunk allowed vlan 100,110,130,140`
-
-Limits trunk traffic to only the specified VLANs.
-
-### `ip routing`
-
-Enables Layer-3 routing on a multilayer switch.
-
-### `ip address 10.24.200.1 255.255.252.0`
-
-Assigns an IP address and subnet mask to a VLAN interface.
-
-### `interface gig0/1`
-
-Selects the GigabitEthernet interface for configuration.
-
-### `no shutdown`
-
-Activates an interface that is administratively disabled.
-
-### `show run | include ip routing`
-
-Verifies whether routing is enabled on the device.
+</code></pre><p>This allows multiple VLANs to pass over a single link between switches.</p><hr><h3>4️⃣ Configuring Interfaces in Ranges</h3><pre><code class="language-bash">interface range fastethernet 0/4-12
+</code></pre><p>This command allows multiple interfaces to be configured simultaneously, increasing efficiency and reducing configuration errors.</p><hr><h2>🔹 Summary / Reflection</h2><p>This lab demonstrated how VLANs improve network organization and security by segmenting traffic. Trunking was required to carry VLAN traffic between switches, and inter-VLAN routing was enabled using a multilayer switch. Troubleshooting involved verifying trunk status, VLAN existence, and routing configuration using IOS show commands. Overall, the lab reinforced both Layer 2 and Layer 3 networking concepts.</p><hr><h3>✅ Submission-Ready Status</h3><ul><li><p>✔ Uses your real commands</p></li><li><p>✔ Answers every required question</p></li><li><p>✔ Matches lab terminology</p></li><li><p>✔ Written at appropriate academic level</p></li></ul><p>If you want, I can:</p><ul><li><p>🔹 Shorten this if there’s a word limit</p></li><li><p>🔹 Reformat it to match a rubric</p></li><li><p>🔹 Add screenshots you should reference</p></li><li><p>🔹 Do a final “does this meet the assignment?” check</p></li></ul><p>Just say the word.</p></body></html><!--EndFragment-->
+</body>
+</html>
 <html>
 <body>
 <!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-58c1b40b-7fff-4156-566d-d0ab1536ff26"><div dir="ltr" style="margin-left:0pt;" align="left">
