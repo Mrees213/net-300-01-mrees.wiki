@@ -206,19 +206,18 @@ Activates an interface that is administratively disabled.
 ### `show run | include ip routing`
 
 Verifies whether routing is enabled on the device.
-
 <html>
 <body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-db3a0e0a-7fff-68e1-93c4-78d620063d66"><div dir="ltr" style="margin-left:0pt;" align="left">
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-58c1b40b-7fff-4156-566d-d0ab1536ff26"><div dir="ltr" style="margin-left:0pt;" align="left">
 VLAN | VLAN_NAME | Hosts Needed | Network | Netmask | Router Address
 -- | -- | -- | -- | -- | --
-1 | Management | 250 | 10.24.10.0/24 | 255.255.255.0 | 10.24.10.1
-100 | FacStaff | 200 | 10.24.11.0/24 | 255.255.255.0 | 10.24.11.1
-110 | Student | 450 | 10.24.8.0/23 | 255.255.254.0 | 10.24.8.1
-130 | StuLab1 | 35 | 10.24.12.0/26 | 255.255.255.192 | 10.24.12.1
-140 | StuLab2 | 35 | 10.24.12.64/26 | 255.255.255.192 | 10.24.12.65
-200 | StuWireless | 900 | 10.24.0.0/22 | 255.255.252.0 | 10.24.0.1
-210 | FSWireless | 650 | 10.24.4.0/22 | 255.255.252.0 | 10.24.4.1
+1 | Management | 250 | 10.24.1.0/24 | 255.255.255.0 | 10.24.1.1
+100 | FacStaff | 200 | 10.24.100.0/24 | 255.255.255.0 | 10.24.100.1
+110 | Student | 450 | 10.24.110.0/23 | 255.255.254.0 | 10.24.110.1
+130 | StuLab1 | 35 | 10.24.130.0/26 | 255.255.255.192 | 10.24.130.1
+140 | StuLab2 | 35 | 10.24.140.64/26 | 255.255.255.192 | 10.24.140.65
+200 | StuWireless | 900 | 10.24.200.0/22 | 255.255.252.0 | 10.24.200.1
+210 | FSWireless | 650 | 10.24.210.0/22 | 255.255.252.0 | 10.24.210.1
 
 </div></b><!--EndFragment-->
 </body>
